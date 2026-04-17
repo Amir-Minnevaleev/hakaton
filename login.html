@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Challenge | Авторизация</title>
+    <meta
+      name="description"
+      content="Регистрация и вход в Reading Challenge с локальной авторизацией и пользовательскими ролями."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">Reading Challenge</a>
+
+        <nav class="top-nav">
+          <a class="nav-link" data-nav-item="home" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-item="library" href="readers.html">Библиотека</a>
+          <a class="nav-link" data-nav-item="profile" data-profile-link href="profile.html">
+            Профиль
+          </a>
+          <a class="nav-link" data-nav-item="admin" data-admin-link href="admin.html">Админ</a>
+          <a class="nav-link nav-link-cta" data-nav-item="login" data-login-link href="login.html">
+            Вход
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="session-chip" data-session-chip>Гость</div>
+          <button
+            class="ghost-button small-button"
+            data-logout-button
+            data-redirect="index.html"
+            hidden
+            type="button"
+          >
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <p class="eyebrow">Авторизация</p>
+        <h1>Вход и регистрация</h1>
+        <p class="page-text">
+          На этой странице можно войти в существующий аккаунт или создать новый
+          профиль читателя. Авторизация работает локально и сохраняется между
+          перезагрузками браузера.
+        </p>
+      </section>
+
+      <main class="auth-grid">
+        <section class="section-card auth-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Режим</p>
+              <h2>Выберите действие</h2>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <button class="toggle-button active" data-auth-tab="login" type="button">
+              Вход
+            </button>
+            <button class="toggle-button" data-auth-tab="register" type="button">
+              Регистрация
+            </button>
+          </div>
+
+          <form class="stack-form" id="login-form">
+            <label>
+              Логин или email
+              <input id="login-identifier" type="text" placeholder="admin" required />
+            </label>
+
+            <label>
+              Пароль
+              <input id="login-password" type="password" placeholder="Admin2026!" required />
+            </label>
+
+            <p class="auth-message" id="login-message">
+              Войдите в готовый аккаунт или создайте новый профиль.
+            </p>
+
+            <button class="primary-button" type="submit">Войти</button>
+          </form>
+
+          <form class="stack-form hidden" id="register-form">
+            <label>
+              Имя
+              <input id="register-name" type="text" placeholder="Алина" required />
+            </label>
+
+            <label>
+              Логин
+              <input id="register-login" type="text" placeholder="alina7b" required />
+            </label>
+
+            <label>
+              Email
+              <input
+                id="register-email"
+                type="email"
+                placeholder="reader@example.com"
+                required
+              />
+            </label>
+
+            <label>
+              Класс
+              <input id="register-class" type="text" placeholder="7Б" required />
+            </label>
+
+            <label>
+              Пароль
+              <input id="register-password" type="password" placeholder="Минимум 6 символов" required />
+            </label>
+
+            <label>
+              Кратко о себе
+              <textarea id="register-bio" rows="3" placeholder="Любимые книги, жанры, планы на сезон"></textarea>
+            </label>
+
+            <p class="auth-message" id="register-message">
+              Новый аккаунт сразу получит личный профиль и сможет читать книги в браузере.
+            </p>
+
+            <button class="primary-button" type="submit">Создать аккаунт</button>
+          </form>
+        </section>
+
+        <section class="section-card auth-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Быстрый старт</p>
+              <h2>Готовые аккаунты</h2>
+            </div>
+          </div>
+
+          <div class="credential-list">
+            <article class="credential-card">
+              <strong>Администратор</strong>
+              <span>Логин: `admin`</span>
+              <span>Email: `admin@reading.local`</span>
+              <span>Пароль: `Admin2026!`</span>
+            </article>
+
+            <article class="credential-card">
+              <strong>Демо-читатель</strong>
+              <span>Логин: `alina7b`</span>
+              <span>Email: `alina7b@reading.local`</span>
+              <span>Пароль: `Reader2026!`</span>
+            </article>
+          </div>
+
+          <div class="session-panel" id="current-session"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

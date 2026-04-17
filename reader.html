@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Challenge | Читалка</title>
+    <meta
+      name="description"
+      content="Браузерная читалка Reading Challenge с прогрессом, навигацией по страницам и адаптацией под мобильные устройства."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="reader-body">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">Reading Challenge</a>
+
+        <nav class="top-nav">
+          <a class="nav-link" data-nav-item="home" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-item="library" href="readers.html">Библиотека</a>
+          <a class="nav-link" data-nav-item="profile" data-profile-link href="profile.html">
+            Профиль
+          </a>
+          <a class="nav-link" data-nav-item="admin" data-admin-link href="admin.html">Админ</a>
+          <a class="nav-link nav-link-cta" data-nav-item="login" data-login-link href="login.html">
+            Вход
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="session-chip" data-session-chip>Гость</div>
+          <button
+            class="ghost-button small-button"
+            data-logout-button
+            data-redirect="index.html"
+            hidden
+            type="button"
+          >
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <section class="section-card hidden" id="reader-guard">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Нужен вход</p>
+            <h2>Читать можно только из авторизованного аккаунта</h2>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="login.html">Войти</a>
+          <a class="ghost-button" href="readers.html">К каталогу</a>
+        </div>
+      </section>
+
+      <main class="reader-shell hidden" id="reader-shell">
+        <section class="section-card">
+          <div class="reader-top">
+            <div>
+              <p class="section-kicker">Читалка</p>
+              <h1 id="reader-book-title">Книга</h1>
+              <p class="page-text" id="reader-book-meta"></p>
+            </div>
+
+            <div class="reader-utility">
+              <a class="ghost-button" href="readers.html">К каталогу</a>
+              <a class="ghost-button" href="profile.html">Моя полка</a>
+            </div>
+          </div>
+
+          <div class="metric-grid compact-grid" id="reader-metrics"></div>
+        </section>
+
+        <section class="section-card reader-controls">
+          <div class="reader-control-group">
+            <button class="ghost-button" id="prev-page" type="button">Назад</button>
+            <button class="ghost-button" id="next-page" type="button">Вперёд</button>
+          </div>
+
+          <label class="reader-slider">
+            Страница
+            <input id="page-slider" type="range" min="1" value="1" />
+          </label>
+
+          <div class="reader-control-group">
+            <button class="ghost-button" id="font-minus" type="button">A-</button>
+            <button class="ghost-button" id="font-plus" type="button">A+</button>
+          </div>
+        </section>
+
+        <section class="reader-stage">
+          <aside class="section-card reader-sidebar">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Прогресс</p>
+                <h2>Положение в книге</h2>
+              </div>
+            </div>
+
+            <div id="reader-progress"></div>
+          </aside>
+
+          <article class="section-card reader-page">
+            <div class="reader-page-head">
+              <strong id="current-page-label"></strong>
+              <span id="current-page-hint"></span>
+            </div>
+
+            <div class="reader-content" id="reader-content"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="reader.js"></script>
+  </body>
+</html>

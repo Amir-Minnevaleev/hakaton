@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Challenge | Библиотека</title>
+    <meta
+      name="description"
+      content="Каталог книг, личная полка, hard-челленджи, добавление книг на полку и быстрый переход в браузерную читалку."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">Reading Challenge</a>
+
+        <nav class="top-nav">
+          <a class="nav-link" data-nav-item="home" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-item="library" href="readers.html">Библиотека</a>
+          <a class="nav-link" data-nav-item="profile" data-profile-link href="profile.html">
+            Профиль
+          </a>
+          <a class="nav-link" data-nav-item="admin" data-admin-link href="admin.html">Админ</a>
+          <a class="nav-link nav-link-cta" data-nav-item="login" data-login-link href="login.html">
+            Вход
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="session-chip" data-session-chip>Гость</div>
+          <button
+            class="ghost-button small-button"
+            data-logout-button
+            data-redirect="index.html"
+            hidden
+            type="button"
+          >
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <p class="eyebrow">Библиотека</p>
+        <h1>Каталог, полка и челленджи</h1>
+        <p class="page-text">
+          Читатели могут добавлять книги на свою полку, открывать их в браузере,
+          участвовать в обычных и hard-челленджах и следить за личным прогрессом.
+        </p>
+      </section>
+
+      <main class="page-grid">
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Поиск</p>
+              <h2>Фильтр каталога</h2>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <label class="inline-field">
+              Поиск
+              <input id="book-search" type="search" placeholder="Название, автор, жанр" />
+            </label>
+
+            <label class="inline-field">
+              Жанр
+              <select id="genre-filter"></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Каталог</p>
+              <h2>Доступные книги</h2>
+            </div>
+            <p class="section-note">
+              Каждую книгу можно добавить на полку. Если книга уже на полке,
+              кнопка сразу открывает читалку.
+            </p>
+          </div>
+
+          <div class="card-grid" id="library-grid"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Моя полка</p>
+              <h2>Текущие книги</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="shelf-preview"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Челленджи</p>
+              <h2>Обычные и hard</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="challenge-list"></div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Рейтинг</p>
+              <h2>Лидеры Reading Challenge</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="leaderboard-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="readers.js"></script>
+  </body>
+</html>

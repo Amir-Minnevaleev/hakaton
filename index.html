@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Challenge | Главная</title>
+    <meta
+      name="description"
+      content="Полноценная платформа Reading Challenge: авторизация, библиотека, чтение в браузере, профиль, челленджи и рейтинг."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">Reading Challenge</a>
+
+        <nav class="top-nav">
+          <a class="nav-link" data-nav-item="home" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-item="library" href="readers.html">Библиотека</a>
+          <a class="nav-link" data-nav-item="profile" data-profile-link href="profile.html">
+            Профиль
+          </a>
+          <a class="nav-link" data-nav-item="admin" data-admin-link href="admin.html">Админ</a>
+          <a class="nav-link nav-link-cta" data-nav-item="login" data-login-link href="login.html">
+            Вход
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="session-chip" data-session-chip>Гость</div>
+          <button
+            class="ghost-button small-button"
+            data-logout-button
+            data-redirect="index.html"
+            hidden
+            type="button"
+          >
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Готовый продукт</p>
+          <h1 id="platform-name">Reading Challenge</h1>
+          <p class="hero-text" id="platform-tagline"></p>
+          <p class="hero-text hero-text-compact" id="platform-description"></p>
+
+          <div class="hero-actions">
+            <a class="primary-button" href="readers.html">Открыть библиотеку</a>
+            <a class="ghost-button" href="profile.html">Мой профиль</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-card">
+            <p class="hero-card-label">Общая статистика</p>
+            <div class="metric-grid compact-grid" id="global-metrics"></div>
+          </div>
+        </div>
+      </section>
+
+      <main class="page-grid">
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Продолжить</p>
+              <h2>Текущие книги</h2>
+            </div>
+            <p class="section-note">
+              Если пользователь вошёл в аккаунт, здесь показываются книги,
+              которые он читает прямо сейчас.
+            </p>
+          </div>
+
+          <div class="card-grid" id="continue-reading"></div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Каталог</p>
+              <h2>Избранные книги</h2>
+            </div>
+            <p class="section-note">
+              Эти книги доступны для добавления на полку и чтения прямо в
+              браузере.
+            </p>
+          </div>
+
+          <div class="card-grid" id="featured-books"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Челленджи</p>
+              <h2>Активные испытания</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="challenge-preview"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Топ читателей</p>
+              <h2>Рейтинг сезона</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="leaderboard"></div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Активность</p>
+              <h2>Недавние обновления</h2>
+            </div>
+          </div>
+
+          <div class="card-grid" id="activity-feed"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>

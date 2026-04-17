@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Challenge | Профиль</title>
+    <meta
+      name="description"
+      content="Личный профиль читателя: статистика, ачивки, челленджи, книжная полка и история чтения."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">Reading Challenge</a>
+
+        <nav class="top-nav">
+          <a class="nav-link" data-nav-item="home" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-item="library" href="readers.html">Библиотека</a>
+          <a class="nav-link" data-nav-item="profile" data-profile-link href="profile.html">
+            Профиль
+          </a>
+          <a class="nav-link" data-nav-item="admin" data-admin-link href="admin.html">Админ</a>
+          <a class="nav-link nav-link-cta" data-nav-item="login" data-login-link href="login.html">
+            Вход
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="session-chip" data-session-chip>Гость</div>
+          <button
+            class="ghost-button small-button"
+            data-logout-button
+            data-redirect="index.html"
+            hidden
+            type="button"
+          >
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <section class="section-card hidden" id="profile-guard">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Нужен вход</p>
+            <h2>Профиль доступен только авторизованным читателям</h2>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="login.html">Войти</a>
+          <a class="ghost-button" href="index.html">На главную</a>
+        </div>
+      </section>
+
+      <main class="page-grid hidden" id="profile-shell">
+        <section class="section-card section-span-2">
+          <div class="profile-hero" id="profile-hero"></div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Статистика</p>
+              <h2>Основные метрики</h2>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="profile-metrics"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Редактирование</p>
+              <h2>Данные профиля</h2>
+            </div>
+          </div>
+
+          <form class="stack-form" id="profile-form">
+            <label>
+              Имя
+              <input id="profile-name" type="text" required />
+            </label>
+
+            <label>
+              Класс
+              <input id="profile-class" type="text" required />
+            </label>
+
+            <label>
+              О себе
+              <textarea id="profile-bio" rows="5"></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">Сохранить профиль</button>
+          </form>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Ачивки</p>
+              <h2>Открытые достижения</h2>
+            </div>
+          </div>
+
+          <div class="card-grid tight-grid" id="achievement-grid"></div>
+        </section>
+
+        <section class="section-card section-span-2">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Полка</p>
+              <h2>Мои книги</h2>
+            </div>
+          </div>
+
+          <div class="card-grid" id="profile-shelf"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Челленджи</p>
+              <h2>Мой прогресс</h2>
+            </div>
+          </div>
+
+          <div class="stack-list" id="profile-challenges"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Ритм</p>
+              <h2>Серия чтения</h2>
+            </div>
+          </div>
+
+          <div class="reading-rhythm" id="reading-rhythm"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>
